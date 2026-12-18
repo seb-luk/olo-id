@@ -1,3 +1,2 @@
-export * from './config/index.ts';
-export * from './lib/index.ts';
-export * from './types/index.ts';
+export { defineId } from './define-id.js';
+export type { Id, IdClass, IdData, IdValue } from './types.js';
