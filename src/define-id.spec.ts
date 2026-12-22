@@ -22,6 +22,22 @@ describe('defineId', () => {
     expect(() => defineId({ keys: [['a', 'b']], separator })).toThrow(TypeError);
   });
 
+  it('tells its keys, in order of priority', () => {
+    expect(OloId.keys).toEqual([['id'], ['universe', 'name']]);
+    expect(PageId.keys).toEqual([['url']]);
+    expectTypeOf(OloId.keys).toEqualTypeOf<readonly (readonly ['id'] | readonly ['universe', 'name'])[]>();
+  });
+
+  it("can't be changed through its keys", () => {
+    const keys: [[string], [string, string]] = [['id'], ['universe', 'name']];
+    class Other extends defineId({ keys }) {}
+    keys[1][1] = 'title';
+    expect(Other.keys).toEqual([['id'], ['universe', 'name']]);
+    expect(Other.from(sam)).toEqual(sam);
+    expect(Object.isFrozen(Other.keys)).toBe(true);
+    expect(Other.keys.every((key) => Object.isFrozen(key))).toBe(true);
+  });
+
   it('keeps definitions apart', () => {
     class Other extends defineId({ keys: [['name']] }) {}
 

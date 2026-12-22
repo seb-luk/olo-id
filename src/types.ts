@@ -29,6 +29,12 @@ export interface Id<Data> {
 
 /** A class that `defineId` creates. */
 export interface IdClass<Data, K> {
+  /**
+   * The keys of the definition, in order of priority. For code that works with any id class, such as a database that
+   * needs an index for each key.
+   */
+  readonly keys: readonly K[];
+
   /** Creates an id from an object, a string or an instance. Throws a `TypeError` if no key is complete. */
   new (raw: unknown): Id<Data>;
 

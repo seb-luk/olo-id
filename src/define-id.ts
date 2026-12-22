@@ -32,7 +32,8 @@ export function defineId<const K extends Keys>(definition: {
   type Data = DataOf<K>;
 
   const { separator = '/' } = definition;
-  const keys: readonly Key[] = definition.keys;
+  // A copy, because everybody can read it, and a change would change how ids compare.
+  const keys: readonly Key[] = Object.freeze(definition.keys.map((key) => Object.freeze([...key]) as unknown as Key));
 
   if (keys.length === 0 || keys.some((key) => key.length === 0)) {
     throw new TypeError('An id needs at least one key, and every key needs at least one field.');
@@ -110,6 +111,7 @@ export function defineId<const K extends Keys>(definition: {
   };
 
   class DefinedId implements Id<Data> {
+    static readonly keys = keys as readonly K[number][];
     static readonly from = from;
     static readonly parse = parse;
     static readonly format = format;

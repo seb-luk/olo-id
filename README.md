@@ -53,6 +53,8 @@ OloId.format({ universe: 'lotr', name: 'sam' }); // 'lotr/sam'
 | `isSame(a, b)` | Whether two ids mean the same thing. Takes plain ids, instances and strings. |
 | `is(value)` | Type guard for plain ids. One complete key is enough, and the fields of other keys are not checked. |
 
+`OloId.keys` returns the keys of the definition, `[['id'], ['universe', 'name']]`. Code that works with any id class can use it, for example to create an index for each key in a database.
+
 ## Use an instance
 
 ```ts
