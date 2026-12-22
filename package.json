@@ -1,6 +1,6 @@
 {
   "name": "olo-id",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Define what identifies a thing, and compare, parse and format such ids",
   "license": "MIT",
   "author": "Sebastian Luksic",
